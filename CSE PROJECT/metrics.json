@@ -1,0 +1,22 @@
+{
+  "total_dataset_rows": 1500,
+  "deduplicated_rows": 1486,
+  "train_split_rows": 1188,
+  "test_split_rows": 298,
+  "holdout_accuracy": 0.9463,
+  "weighted_precision": 0.9464,
+  "weighted_recall": 0.9463,
+  "weighted_f1": 0.9463,
+  "high_priority_precision": 0.957,
+  "high_priority_recall": 0.9368,
+  "high_priority_f1": 0.9468,
+  "group_cv_dt_mean": 0.9017,
+  "group_cv_dt_std": 0.0141,
+  "group_cv_lr_mean": 0.8923,
+  "group_cv_rf_mean": 0.6182,
+  "best_params": {
+    "clf__ccp_alpha": 0.002,
+    "clf__max_depth": null,
+    "clf__min_samples_leaf": 3
+  }
+}

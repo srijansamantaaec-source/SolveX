@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolveX — File Complaint &amp; Support Mission Control</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script defer src="/static/chart.umd.min.js"></script>
+  <script defer src="/static/motion.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <!-- Ambient Mission Control Backdrop -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Floating Navbar -->
+  <header class="topbar-shell">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">SolveX</span>
+      </div>
+
+      <!-- Customer Navigation -->
+      <nav class="nav-links" id="mainNav" style="display:none;" aria-label="Customer Navigation">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <button class="nav-btn active" type="button" data-page="overviewPage">Overview</button>
+        <button class="nav-btn" type="button" data-page="triagePage">File Complaint</button>
+        <button class="nav-btn" type="button" data-page="observatoryPage">Data Observatory</button>
+        <button class="nav-btn" type="button" data-page="aboutPage">About Project</button>
+      </nav>
+
+      <!-- Admin Console Navigation -->
+      <nav class="nav-links" id="adminNav" style="display:none;" aria-label="Admin Console Navigation">
+        <span class="nav-indicator" id="adminNavIndicator" aria-hidden="true"></span>
+        <button class="nav-btn active" type="button" data-page="adminDashboardPage">Dashboard</button>
+        <button class="nav-btn" type="button" data-page="adminTicketsPage">All Tickets</button>
+        <button class="nav-btn" type="button" data-page="adminRatingsPage">Ratings</button>
+        <button class="nav-btn" type="button" data-page="adminActivityPage">Activity Log</button>
+      </nav>
+
+      <div class="user-bar" id="userBar" style="display:none;">
+        <span class="user-pill" id="userGreeting"></span>
+        <button class="btn-ghost" id="openEmailsBtn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-10 6L2 7"/>
+          </svg>
+          <span>Sent Emails</span>
+        </button>
+        <button class="btn-ghost" id="logoutBtn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. SPLIT SIGN-IN GATE (3 TABS) ==================== -->
+    <section id="authSection" class="auth-split">
+      <div class="auth-hero">
+        <span class="eyebrow">
+          <span class="pulse-dot dot-primary" aria-hidden="true"></span>
+          SolveX Support Mission Control
+        </span>
+        <h1 class="display-title gradient-text">Clear complaint routing and fast response times.</h1>
+        <p class="hero-sub">
+          File a complaint in seconds on SolveX, check customer tone, track every status update from our team, and review clear response times.
+        </p>
+
+        <div class="auth-feature-grid">
+          <div class="mini-glass">
+            <div class="mini-label">Priority Levels</div>
+            <div class="mini-pills">
+              <span class="badge badge-high">High &lt; 2h</span>
+              <span class="badge badge-medium">Med 12–24h</span>
+              <span class="badge badge-low">Low 48–72h</span>
+            </div>
+          </div>
+          <div class="mini-glass">
+            <div class="mini-label">Mailbox Sender</div>
+            <div class="mini-value mono">noreply@solvex.local</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card glass-card float-in">
+        <div class="auth-card-head">
+          <h2>Welcome to SolveX</h2>
+          <p class="muted">Choose how you would like to continue.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Sign in or register">
+          <button class="tab-btn active" id="showLoginTab" type="button" role="tab" aria-selected="true">Sign In</button>
+          <button class="tab-btn" id="showRegisterTab" type="button" role="tab" aria-selected="false">Create Account</button>
+          <button class="tab-btn" id="showAdminLoginTab" type="button" role="tab" aria-selected="false">Admin Sign In</button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter password" />
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">
+            <span class="btn-label">Sign In</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <form id="registerForm" style="display:none;" novalidate>
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input id="regName" name="name" type="text" autocomplete="name" required placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input id="regEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password (min 6 characters)</label>
+            <input id="regPassword" name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="Create password" />
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">
+            <span class="btn-label">Create Account</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <form id="adminLoginForm" style="display:none;" novalidate>
+          <p class="admin-auth-note">
+            Staff sign-in only. Administrator accounts are provisioned via CLI or environment variables.
+          </p>
+          <div class="form-group">
+            <label for="adminEmail">Administrator Email</label>
+            <input id="adminEmail" name="email" type="email" autocomplete="username" required placeholder="admin@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Administrator Password</label>
+            <input id="adminPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter administrator password" />
+          </div>
+          <button class="btn btn-secondary btn-full" type="submit">
+            <span class="btn-label">Admin Sign In</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CUSTOMER OVERVIEW PAGE ==================== -->
+    <section id="overviewPage" class="page">
+      <div class="hero-grid reveal">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="pulse-dot dot-high" aria-hidden="true"></span>
+            SolveX Support Triage
+          </span>
+          <h1 class="display-title gradient-text">Customer Complaint Priority &amp; Tone Check</h1>
+          <p class="hero-sub">
+            Scores incoming complaints into High, Medium, or Low priority levels, checks customer tone, sets clear expected response times, and saves receipts in your SolveX mailbox.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="jumpToTriageBtn" type="button">
+              <span>File Complaint</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+            <button class="btn btn-secondary" id="jumpToObservatoryBtn" type="button">
+              <span>Open Data Observatory</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Sample Card (Front-End Only, Labelled Sample) -->
+        <div class="glass-card sample-card" aria-label="Sample live complaint preview">
+          <div class="sample-header">
+            <span class="sample-tag">Sample · Demo Preview</span>
+            <span class="mono sample-stage" id="sampleStageLabel">Scanning...</span>
+          </div>
+
+          <div class="sample-terminal">
+            <div class="scan-line" id="sampleScanLine" aria-hidden="true"></div>
+            <p class="sample-text" id="sampleTypedText">My card was charged twice today and my account looks hacked!!</p>
+          </div>
+
+          <div class="sample-output" id="sampleOutput">
+            <div class="sample-badges">
+              <span class="badge badge-high" id="sampleBadge">High Priority</span>
+              <span class="badge badge-tone tone-negative" id="sampleTone">Negative Tone</span>
+              <span class="mono sample-resp" id="sampleResponseTime">Response: within 2 hours</span>
+            </div>
+
+            <div class="prob-bars compact">
+              <div class="bar-row">
+                <div class="bar-label"><span>High</span><span class="mono" id="samplePctHigh">89%</span></div>
+                <div class="bar-track"><div class="bar-fill fill-high" id="sampleBarHigh" style="transform:scaleX(0.89);"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>Medium</span><span class="mono" id="samplePctMed">8%</span></div>
+                <div class="bar-track"><div class="bar-fill fill-medium" id="sampleBarMed" style="transform:scaleX(0.08);"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label"><span>Low</span><span class="mono" id="samplePctLow">3%</span></div>
+                <div class="bar-track"><div class="bar-fill fill-low" id="sampleBarLow" style="transform:scaleX(0.03);"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stats-grid">
+        <article class="glass-card stat-card spotlight-card reveal" style="--i:0;">
+          <div class="stat-top">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+              </svg>
+            </span>
+            <span class="stat-label">Dataset Records</span>
+          </div>
+          <div class="stat-val mono" id="statRows">—</div>
+          <div class="stat-foot">Loaded from complaints.csv</div>
+        </article>
+
+        <article class="glass-card stat-card stat-card-ring spotlight-card reveal" style="--i:1;">
+          <div class="stat-ring-body">
+            <div class="stat-top">
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+              <span class="stat-label">Grouped Hold-Out Accuracy</span>
+            </div>
+            <div class="stat-val mono" id="statAcc">—</div>
+            <div class="stat-foot">Unseen complaint templates</div>
+          </div>
+          <div class="mini-ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="mini-ring">
+              <circle class="ring-track" cx="32" cy="32" r="26" />
+              <circle class="ring-progress" id="accRingProgress" cx="32" cy="32" r="26" />
+            </svg>
+          </div>
+        </article>
+
+        <article class="glass-card stat-card spotlight-card reveal" style="--i:2;">
+          <div class="stat-top">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </span>
+            <span class="stat-label">Weighted F1-Score</span>
+          </div>
+          <div class="stat-val mono" id="statF1">—</div>
+          <div class="stat-foot">Balanced precision &amp; recall</div>
+        </article>
+
+        <article class="glass-card stat-card spotlight-card reveal" style="--i:3;">
+          <div class="stat-top">
+            <span class="stat-icon icon-high" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </span>
+            <span class="stat-label">High-Priority Recall</span>
+          </div>
+          <div class="stat-val mono" id="statHighRec">—</div>
+          <div class="stat-foot">Urgent issue capture rate</div>
+        </article>
+      </div>
+
+      <!-- How Fast We Respond (Priority Level Cards) -->
+      <section class="section-block reveal">
+        <div class="section-head">
+          <h2>How fast we respond</h2>
+          <p class="muted">Expected response time by priority level once your complaint is filed.</p>
+        </div>
+        <div class="lanes-grid">
+          <article class="glass-card lane-card lane-high spotlight-card reveal" style="--i:0;">
+            <div class="lane-head">
+              <span class="badge badge-high">
+                <span class="pulse-dot dot-high" aria-hidden="true"></span>
+                High Priority
+              </span>
+              <span class="lane-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </span>
+            </div>
+            <div class="lane-time mono">within 2 hours</div>
+            <p class="lane-desc">Immediate attention for urgent billing errors, account lockouts, or service outages.</p>
+          </article>
+
+          <article class="glass-card lane-card lane-medium spotlight-card reveal" style="--i:1;">
+            <div class="lane-head">
+              <span class="badge badge-medium">Medium Priority</span>
+              <span class="lane-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </span>
+            </div>
+            <div class="lane-time mono">12-24 hours</div>
+            <p class="lane-desc">Handled by our specialist support team for delivery delays, receipt fixes, and recurring bugs.</p>
+          </article>
+
+          <article class="glass-card lane-card lane-low spotlight-card reveal" style="--i:2;">
+            <div class="lane-head">
+              <span class="badge badge-low">Low Priority</span>
+              <span class="lane-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </span>
+            </div>
+            <div class="lane-time mono">48-72 hours</div>
+            <p class="lane-desc">Standard support queue for general questions, profile preferences, and product feedback.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- How It Works Strip -->
+      <section class="glass-card pipeline-card reveal" id="howItWorksStrip">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p class="muted">Four quick steps from complaint submission to response time assignment.</p>
+        </div>
+
+        <div class="pipeline-track">
+          <svg class="pipeline-svg" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="4" x2="1000" y2="4" class="pipe-bg" />
+            <line x1="0" y1="4" x2="1000" y2="4" class="pipe-draw" />
+          </svg>
+
+          <div class="pipeline-steps">
+            <div class="pipe-step" style="--i:0;">
+              <div class="pipe-node mono">01</div>
+              <h3>Complaint</h3>
+              <p>You share complaint text, category, customer tier, and optional product review.</p>
+            </div>
+            <div class="pipe-step" style="--i:1;">
+              <div class="pipe-node mono">02</div>
+              <h3>TF-IDF</h3>
+              <p>Text features and category/tier details are turned into numeric signals.</p>
+            </div>
+            <div class="pipe-step" style="--i:2;">
+              <div class="pipe-node mono">03</div>
+              <h3>Decision Tree</h3>
+              <p>The trained tree estimates priority probabilities and checks tone.</p>
+            </div>
+            <div class="pipe-step" style="--i:3;">
+              <div class="pipe-node mono">04</div>
+              <h3>Priority + Response time</h3>
+              <p>Your ticket gets a priority level, expected response time, and mailbox receipt.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 3. FILE COMPLAINT PAGE ==================== -->
+    <section id="triagePage" class="page">
+      <div class="triage-grid">
+        <div class="glass-card reveal">
+          <div class="section-head">
+            <h2>File Complaint</h2>
+            <p class="muted">Tell us what happened. You can also load a sample below.</p>
+          </div>
+
+          <div class="chips" aria-label="Sample complaints">
+            <button class="chip" type="button" data-sample="My card was charged twice today and my account looks hacked!!|Billing &amp; Payments|Enterprise">Sample: Double Charge &amp; Hacked</button>
+            <button class="chip" type="button" data-sample="My delivery is two days late and tracking has not updated.|Delivery &amp; Service|Standard">Sample: Delayed Delivery</button>
+            <button class="chip" type="button" data-sample="Love how clean SolveX is, where can I find older receipts?|Billing &amp; Payments|VIP">Sample: Positive + Low</button>
+          </div>
+
+          <form id="triageForm">
+            <div class="form-group">
+              <label for="complaintType">Complaint Category</label>
+              <select id="complaintType" name="complaint_type">
+                <option>Billing &amp; Payments</option>
+                <option>Account &amp; Security</option>
+                <option>Technical Issue</option>
+                <option>Delivery &amp; Service</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="customerTier">Customer Tier</label>
+              <select id="customerTier" name="customer_tier">
+                <option>Free</option>
+                <option selected>Standard</option>
+                <option>VIP</option>
+                <option>Enterprise</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="complaintText">Complaint Description</label>
+                <span class="char-counter" id="complaintTextCount">0 / 2000</span>
+              </div>
+              <textarea id="complaintText" name="text" maxlength="2000" required placeholder="Describe your issue clearly..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="productReview">Product Review (Optional)</label>
+                <span class="char-counter" id="productReviewCount">0 / 500</span>
+              </div>
+              <textarea id="productReview" name="product_review" class="textarea-sm" maxlength="500" placeholder="Tell us what you think about the product"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="submitTriageBtn">
+                <span class="btn-label">File Complaint</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+              </button>
+              <button class="btn btn-soft" id="quickPreviewBtn" type="button">Quick Preview</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Complaint Result Panel -->
+        <div class="glass-card result-panel reveal" id="resultCard">
+          <div class="section-head">
+            <h2>Your Complaint Result</h2>
+          </div>
+
+          <div id="resultPlaceholder" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4"/>
+                <path d="M12 8h.01"/>
+              </svg>
+            </div>
+            <p class="muted">File a complaint or click Quick Preview to see your priority level, customer tone, confidence, and expected response time.</p>
+          </div>
+
+          <!-- Stepped Classification Loader -->
+          <div id="triageLoader" class="triage-loader" style="display:none;" aria-live="polite">
+            <div class="loader-steps">
+              <div class="loader-step" data-step="0"><span class="step-dot"></span>Tokenising</div>
+              <div class="loader-step" data-step="1"><span class="step-dot"></span>Vectorising</div>
+              <div class="loader-step" data-step="2"><span class="step-dot"></span>Walking the tree</div>
+            </div>
+            <div class="skeleton-block">
+              <div class="shimmer-line w-60"></div>
+              <div class="shimmer-line w-100"></div>
+              <div class="shimmer-line w-80"></div>
+            </div>
+          </div>
+
+          <!-- Result Output -->
+          <div id="resultContent" style="display:none;">
+            <div id="ticketFiledBanner" class="filed-banner" style="display:none;">
+              <svg class="check-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" class="check-circle"/>
+                <path d="m8 12.5 2.7 2.7 5.6-6.2" class="check-path"/>
+              </svg>
+              <span>Ticket Created:</span>
+              <span class="mono ticket-typed" id="resTicketId"></span>
+            </div>
+
+            <div class="result-hero-row">
+              <div class="gauge-wrap" aria-label="Model confidence gauge">
+                <svg viewBox="0 0 120 120" class="confidence-gauge">
+                  <circle class="gauge-track" cx="60" cy="60" r="50" />
+                  <circle class="gauge-arc" id="confidenceArc" cx="60" cy="60" r="50" />
+                </svg>
+                <div class="gauge-center">
+                  <div class="gauge-val mono" id="resConfidence">0%</div>
+                  <div class="gauge-cap">Confidence</div>
+                </div>
+              </div>
+
+              <div class="result-meta-grid">
+                <div class="result-item">
+                  <div class="stat-label">Priority Level</div>
+                  <div class="result-val-wrap"><span id="resPriorityBadge" class="badge"></span></div>
+                </div>
+                <div class="result-item">
+                  <div class="stat-label">Customer Tone</div>
+                  <div class="result-val-wrap"><span id="resSentimentBadge" class="badge badge-tone"></span></div>
+                </div>
+                <div class="result-item result-item-wide">
+                  <div class="stat-label">EXPECTED RESPONSE</div>
+                  <div class="stat-val mono" id="resResponseTime" style="font-size:1.15rem;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="reviewNotice" class="review-note">
+              Lower confidence (&lt; 60%) — flagged for a closer human look.
+            </div>
+
+            <div class="prob-bars">
+              <div class="bar-row" style="--i:0;">
+                <div class="bar-label"><span>High Priority</span><span class="mono" id="pctHigh">0%</span></div>
+                <div class="bar-track"><div class="bar-fill fill-high" id="barHigh"></div></div>
+              </div>
+              <div class="bar-row" style="--i:1;">
+                <div class="bar-label"><span>Medium Priority</span><span class="mono" id="pctMed">0%</span></div>
+                <div class="bar-track"><div class="bar-fill fill-medium" id="barMed"></div></div>
+              </div>
+              <div class="bar-row" style="--i:2;">
+                <div class="bar-label"><span>Low Priority</span><span class="mono" id="pctLow">0%</span></div>
+                <div class="bar-track"><div class="bar-fill fill-low" id="barLow"></div></div>
+              </div>
+            </div>
+
+            <!-- 5-Star Service Rating Card (Shown after a ticket is created) -->
+            <div class="rating-card" id="ratingCard" style="display:none;">
+              <div id="ratingFormWrap">
+                <h3>How was your experience filing this complaint?</h3>
+                <p class="muted" style="font-size:0.86rem;">
+                  Ticket <span class="mono" id="ratingTicketLabel"></span> · Optional feedback
+                </p>
+
+                <div class="star-group" id="ratingStarsGroup" role="radiogroup" aria-label="Service rating from 1 to 5 stars">
+                  <button class="star-btn" type="button" role="radio" aria-checked="false" aria-label="1 star" data-star="1" tabindex="0">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.97-4.85 4.72 1.15 6.68L12 17.5l-5.95 3.15 1.15-6.68-4.85-4.72 6.7-.97L12 2.2z"/></svg>
+                  </button>
+                  <button class="star-btn" type="button" role="radio" aria-checked="false" aria-label="2 stars" data-star="2" tabindex="-1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.97-4.85 4.72 1.15 6.68L12 17.5l-5.95 3.15 1.15-6.68-4.85-4.72 6.7-.97L12 2.2z"/></svg>
+                  </button>
+                  <button class="star-btn" type="button" role="radio" aria-checked="false" aria-label="3 stars" data-star="3" tabindex="-1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.97-4.85 4.72 1.15 6.68L12 17.5l-5.95 3.15 1.15-6.68-4.85-4.72 6.7-.97L12 2.2z"/></svg>
+                  </button>
+                  <button class="star-btn" type="button" role="radio" aria-checked="false" aria-label="4 stars" data-star="4" tabindex="-1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.97-4.85 4.72 1.15 6.68L12 17.5l-5.95 3.15 1.15-6.68-4.85-4.72 6.7-.97L12 2.2z"/></svg>
+                  </button>
+                  <button class="star-btn" type="button" role="radio" aria-checked="false" aria-label="5 stars" data-star="5" tabindex="-1">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.97-4.85 4.72 1.15 6.68L12 17.5l-5.95 3.15 1.15-6.68-4.85-4.72 6.7-.97L12 2.2z"/></svg>
+                  </button>
+                </div>
+
+                <div class="form-group" style="margin-bottom:12px;">
+                  <div class="label-row">
+                    <label for="ratingComment">Comment (Optional)</label>
+                    <span class="char-counter" id="ratingCommentCount">0 / 300</span>
+                  </div>
+                  <textarea id="ratingComment" class="textarea-sm" maxlength="300" placeholder="Any quick note about filing your complaint?"></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn btn-primary btn-xs" id="submitRatingBtn" type="button">Submit Rating</button>
+                  <button class="btn btn-soft btn-xs" id="skipRatingBtn" type="button">Skip</button>
+                </div>
+              </div>
+
+              <div id="ratingThankYou" class="thank-you-banner" style="display:none;margin-bottom:0;">
+                <svg class="check-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" class="check-circle"/>
+                  <path d="m8 12.5 2.7 2.7 5.6-6.2" class="check-path"/>
+                </svg>
+                <span>Thank you! Your service rating has been saved and locked for this ticket.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Tickets Table -->
+      <div class="glass-card reveal">
+        <div class="section-head">
+          <h2>My Tickets</h2>
+          <p class="muted">Track your complaint status, team notes, expected response time, and service ratings.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Status</th>
+                <th>Priority &amp; Response</th>
+                <th>Tone</th>
+                <th>Complaint</th>
+                <th>Rating</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsTbody">
+              <tr><td colspan="7" class="muted">No complaints filed yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. DATA OBSERVATORY PAGE ==================== -->
+    <section id="observatoryPage" class="page">
+      <div class="section-head reveal">
+        <h1>Data Observatory</h1>
+        <p class="muted">Complaint breakdown from <code class="mono">complaints.csv</code> loaded via <code class="mono">/api/analytics</code>.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card chart-card reveal" style="--i:0;">
+          <div class="chart-card-head">
+            <h2>Priority Level Distribution</h2>
+            <span class="mono chip-tag">Bar</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="priorityChart" height="240"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card chart-card reveal" style="--i:1;">
+          <div class="chart-card-head">
+            <h2>Complaints by Category</h2>
+            <span class="mono chip-tag">Doughnut</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="categoryChart" height="240"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ABOUT PROJECT PAGE ==================== -->
+    <section id="aboutPage" class="page">
+      <div class="section-head reveal">
+        <h1>About SolveX</h1>
+        <p class="muted">How SolveX classifies complaints on text, category, and customer tier, with honest evaluation results.</p>
+      </div>
+
+      <!-- Metric Tiles -->
+      <div class="stats-grid reveal">
+        <div class="glass-card stat-card">
+          <div class="stat-label">GroupKFold CV (DT)</div>
+          <div class="stat-val mono" id="aboutCvDt">—</div>
+          <div class="stat-foot">Grouped by complaint template</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-label">Logistic Regression CV</div>
+          <div class="stat-val mono" id="aboutCvLr">—</div>
+          <div class="stat-foot">5-fold grouped baseline</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-label">Random Forest CV</div>
+          <div class="stat-val mono" id="aboutCvRf">—</div>
+          <div class="stat-foot">5-fold grouped baseline</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-label">Unique Feature Rows</div>
+          <div class="stat-val mono" id="aboutDedup">—</div>
+          <div class="stat-foot">Text + category + tier</div>
+        </div>
+      </div>
+
+      <!-- 6-Stage Vertical Timeline -->
+      <div class="glass-card timeline-card reveal" id="aboutTimeline">
+        <h2>How SolveX Was Built</h2>
+        <div class="v-timeline">
+          <div class="v-line-bg" aria-hidden="true"></div>
+          <div class="v-line-fill" aria-hidden="true"></div>
+
+          <div class="v-step" style="--i:0;">
+            <span class="v-dot" aria-hidden="true"></span>
+            <div class="v-content">
+              <h3>Collect</h3>
+              <p class="muted">Created 1,500 sample complaint records across five categories and four customer tiers, with phrasing variations and everyday typos.</p>
+            </div>
+          </div>
+
+          <div class="v-step" style="--i:1;">
+            <span class="v-dot" aria-hidden="true"></span>
+            <div class="v-content">
+              <h3>Clean</h3>
+              <p class="muted">Removed duplicate text + category + tier combinations and validated every incoming form and API field.</p>
+            </div>
+          </div>
+
+          <div class="v-step" style="--i:2;">
+            <span class="v-dot" aria-hidden="true"></span>
+            <div class="v-content">
+              <h3>Vectorise</h3>
+              <p class="muted">Converted complaint text using TF-IDF (1–2 word phrases) and encoded complaint category and customer tier with one-hot encoding.</p>
+            </div>
+          </div>
+
+          <div class="v-step" style="--i:3;">
+            <span class="v-dot" aria-hidden="true"></span>
+            <div class="v-content">
+              <h3>Train</h3>
+              <p class="muted">Tuned a decision tree classifier on text, category, and customer tier using grouped cross-validation so similar phrasing stays in one split.</p>
+            </div>
+          </div>
+
+          <div class="v-step" style="--i:4;">
+            <span class="v-dot" aria-hidden="true"></span>
+            <div class="v-content">
+              <h3>Evaluate</h3>
+              <p class="muted">Tested on a grouped hold-out set where complaint templates are held back from training to report an honest accuracy score.</p>
+            </div>
+          </div>
+
+          <div class="v-step" style="--i:5;">
+            <span class="v-dot" aria-hidden="true"></span>
+            <div class="v-content">
+              <h3>Deploy</h3>
+              <p class="muted">Served SolveX locally with Flask, SQLite, customer ratings, an admin console, activity audit logs, and mailbox receipts from <code class="mono">noreply@solvex.local</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Limitations Callout -->
+      <aside class="callout-card reveal" role="note" aria-label="Project Limitations">
+        <div class="callout-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Limitations &amp; Scope</h2>
+          <p class="muted">
+            Because severity and urgency dropdowns were removed, the model relies only on complaint text, category, and customer tier—making grouped hold-out accuracy lower than before. Training data is synthetic rather than live support logs, customer tone is checked with a simple keyword rule, and lower-confidence items (&lt; 60%) are flagged for extra attention.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== 6. ADMIN CONSOLE PAGES ==================== -->
+    <!-- Admin Dashboard -->
+    <section id="adminDashboardPage" class="page">
+      <div class="section-head reveal">
+        <h1>Admin Dashboard</h1>
+        <p class="muted">Live ticket counts, urgent open items, customer ratings, and 14-day filing volume.</p>
+      </div>
+
+      <div class="admin-kpi-grid reveal">
+        <article class="glass-card stat-card spotlight-card" style="--i:0;">
+          <div class="stat-label">Total Tickets</div>
+          <div class="stat-val mono" id="kpiTotal">0</div>
+          <div class="stat-foot">All filed complaints</div>
+        </article>
+        <article class="glass-card stat-card spotlight-card" style="--i:1;">
+          <div class="stat-label">Open Tickets</div>
+          <div class="stat-val mono" id="kpiOpen">0</div>
+          <div class="stat-foot">Awaiting action</div>
+        </article>
+        <article class="glass-card stat-card spotlight-card" style="--i:2;">
+          <div class="stat-label">High-Priority Open</div>
+          <div class="stat-val mono" id="kpiHighOpen" style="color:var(--prio-high);">0</div>
+          <div class="stat-foot">Active urgent tickets</div>
+        </article>
+        <article class="glass-card stat-card spotlight-card" style="--i:3;">
+          <div class="stat-label">Escalated</div>
+          <div class="stat-val mono" id="kpiEscalated" style="color:var(--prio-med);">0</div>
+          <div class="stat-foot">With senior team</div>
+        </article>
+        <article class="glass-card stat-card spotlight-card" style="--i:4;">
+          <div class="stat-label">Resolved</div>
+          <div class="stat-val mono" id="kpiResolved" style="color:var(--prio-low);">0</div>
+          <div class="stat-foot">Completed tickets</div>
+        </article>
+        <article class="glass-card stat-card spotlight-card" style="--i:5;">
+          <div class="stat-label">Average Service Rating</div>
+          <div class="stat-val mono" id="kpiAvgRating">—</div>
+          <div style="margin-top:4px;"><span id="kpiAvgStars"></span> · <span class="stat-foot" id="kpiRatingCount">0 ratings</span></div>
+        </article>
+      </div>
+
+      <div class="grid-2 reveal">
+        <div class="glass-card chart-card">
+          <div class="chart-card-head">
+            <h2>Tickets by Status</h2>
+            <span class="mono chip-tag">Workflow</span>
+          </div>
+          <div class="chart-box"><canvas id="adminStatusChart" height="240"></canvas></div>
+        </div>
+
+        <div class="glass-card chart-card">
+          <div class="chart-card-head">
+            <h2>Tickets by Priority</h2>
+            <span class="mono chip-tag">Urgency</span>
+          </div>
+          <div class="chart-box"><canvas id="adminPriorityChart" height="240"></canvas></div>
+        </div>
+
+        <div class="glass-card chart-card">
+          <div class="chart-card-head">
+            <h2>Rating Distribution</h2>
+            <span class="mono chip-tag">1–5 Stars</span>
+          </div>
+          <div class="chart-box"><canvas id="adminRatingChart" height="240"></canvas></div>
+        </div>
+
+        <div class="glass-card chart-card">
+          <div class="chart-card-head">
+            <h2>Tickets per Day (Last 14 Days)</h2>
+            <span class="mono chip-tag">Daily Trend</span>
+          </div>
+          <div class="chart-box"><canvas id="adminDailyChart" height="240"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin All Tickets -->
+    <section id="adminTicketsPage" class="page">
+      <div class="glass-card reveal">
+        <div class="section-head-row">
+          <div>
+            <h1>All Tickets</h1>
+            <p class="muted">Search, filter, sort, export CSV, or click any row to open the detail drawer.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="mono chip-tag" id="adminTicketsCount">0 tickets</span>
+            <button class="btn btn-primary btn-xs" id="adminExportCsvBtn" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <input id="adminSearchInput" type="search" placeholder="Search ticket ID, email, or text..." aria-label="Search tickets" />
+          <select id="adminFilterStatus" aria-label="Filter by status">
+            <option value="">All Statuses</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Escalated">Escalated</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <select id="adminFilterPriority" aria-label="Filter by priority">
+            <option value="">All Priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <select id="adminFilterCategory" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option>Billing &amp; Payments</option>
+            <option>Account &amp; Security</option>
+            <option>Technical Issue</option>
+            <option>Delivery &amp; Service</option>
+            <option>General Inquiry</option>
+          </select>
+          <select id="adminFilterRating" aria-label="Filter by rating">
+            <option value="">All Ratings</option>
+            <option value="rated">Rated only</option>
+            <option value="unrated">Unrated only</option>
+            <option value="5">5 stars</option>
+            <option value="4">4 stars</option>
+            <option value="3">3 stars</option>
+            <option value="2">2 stars</option>
+            <option value="1">1 star</option>
+          </select>
+          <select id="adminSortSelect" aria-label="Sort tickets">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="priority">Highest priority</option>
+            <option value="rating">Highest rating</option>
+            <option value="status">Status</option>
+          </select>
+        </div>
+
+        <div class="admin-toolbar">
+          <button class="btn btn-soft btn-xs" id="adminResetFiltersBtn" type="button">Reset Filters</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Priority &amp; Response</th>
+                <th>Category</th>
+                <th>Rating</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody id="adminTicketsTbody">
+              <tr><td colspan="7" class="muted">Loading tickets...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <button class="btn btn-soft btn-xs" id="adminPrevPageBtn" type="button">Previous</button>
+          <span class="mono" id="adminPageInfo">Page 1 of 1</span>
+          <button class="btn btn-soft btn-xs" id="adminNextPageBtn" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Ratings -->
+    <section id="adminRatingsPage" class="page">
+      <div class="glass-card reveal">
+        <div class="section-head">
+          <h1>Customer Service Ratings</h1>
+          <p class="muted">Average score, star breakdown, and individual feedback comments.</p>
+        </div>
+
+        <div class="ratings-summary-grid">
+          <div class="mini-glass">
+            <div class="stat-label">Overall Average</div>
+            <div class="stat-val mono" id="adminRatingsAvg" style="margin-top:6px;">—</div>
+            <div style="margin-top:6px;"><span id="adminRatingsStars"></span></div>
+            <div class="stat-foot" id="adminRatingsTotal">0 total ratings</div>
+          </div>
+          <div id="adminRatingsDist"></div>
+        </div>
+
+        <div class="filter-grid" style="grid-template-columns: 2fr 1fr;">
+          <input id="adminRatingsSearch" type="search" placeholder="Search ticket ID, email, or comment..." aria-label="Search ratings" />
+          <select id="adminRatingsFilterStar" aria-label="Filter ratings by stars">
+            <option value="">All Star Ratings</option>
+            <option value="5">5 stars</option>
+            <option value="4">4 stars</option>
+            <option value="3">3 stars</option>
+            <option value="2">2 stars</option>
+            <option value="1">1 star</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Customer</th>
+                <th>Rating</th>
+                <th>Comment</th>
+                <th>Priority</th>
+                <th>Rated At</th>
+              </tr>
+            </thead>
+            <tbody id="adminRatingsTbody">
+              <tr><td colspan="6" class="muted">No ratings yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Activity Log -->
+    <section id="adminActivityPage" class="page">
+      <div class="glass-card reveal">
+        <div class="section-head">
+          <h1>Activity Log</h1>
+          <p class="muted">Complete audit trail of ticket creation, status changes, escalations, and cancellations.</p>
+        </div>
+
+        <div class="filter-grid" style="grid-template-columns: 2fr 1fr;">
+          <input id="adminActivitySearch" type="search" placeholder="Search ticket ID, actor, or note..." aria-label="Search activity log" />
+          <select id="adminActivityFilterAction" aria-label="Filter activity by action">
+            <option value="">All Actions</option>
+            <option value="created">Created</option>
+            <option value="accept">Accept</option>
+            <option value="escalate">Escalate</option>
+            <option value="resolve">Resolve</option>
+            <option value="cancel">Cancel</option>
+            <option value="customer_cancel">Customer Cancel</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Ticket</th>
+                <th>Actor</th>
+                <th>Action</th>
+                <th>Transition</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="adminActivityTbody">
+              <tr><td colspan="6" class="muted">No activity recorded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <span><strong>SolveX</strong> · Support Mission Control</span>
+    <span class="mono">noreply@solvex.local</span>
+  </footer>
+
+  <!-- ==================== SLIDE-IN ADMIN TICKET DETAIL DRAWER ==================== -->
+  <div class="drawer-backdrop" id="ticketDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTicketId" aria-hidden="true">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 class="mono" id="drawerTicketId">TKT-0000</h2>
+          <span class="badge status-badge status-open" id="drawerStatusBadge">Open</span>
+        </div>
+        <button class="btn btn-soft btn-xs" id="closeDrawerBtn" type="button">Close</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-section">
+          <div class="stat-label">Customer &amp; Classification</div>
+          <div style="margin-top:6px;"><strong>Customer:</strong> <span id="drawerCustomerInfo"></span></div>
+          <div class="sub-meta" id="drawerCategoryTier"></div>
+
+          <div class="drawer-meta-grid">
+            <div>
+              <div class="stat-label">Priority Level</div>
+              <div style="margin-top:4px;"><span class="badge badge-low" id="drawerPriorityBadge">Low</span></div>
+            </div>
+            <div>
+              <div class="stat-label">Confidence</div>
+              <div class="mono" style="margin-top:4px;font-weight:700;" id="drawerConfidence">—</div>
+            </div>
+            <div>
+              <div class="stat-label">Expected Response</div>
+              <div class="mono" style="margin-top:4px;font-weight:700;" id="drawerResponseTime">—</div>
+            </div>
+            <div>
+              <div class="stat-label">Created</div>
+              <div class="mono sub-meta" style="margin-top:4px;" id="drawerCreatedAt">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="stat-label">Complaint Text</div>
+          <p class="drawer-note-text" id="drawerComplaintText" style="color:var(--navy);"></p>
+
+          <div class="stat-label" style="margin-top:12px;">Product Review</div>
+          <p class="drawer-note-text" id="drawerProductReview"></p>
+        </div>
+
+        <div class="drawer-section">
+          <div class="stat-label">Customer Service Rating</div>
+          <div style="margin-top:6px;" id="drawerRatingBlock"></div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="stat-label">Update Ticket Workflow</div>
+          <div class="form-group" style="margin-top:10px;">
+            <label for="drawerAdminNote">Internal Admin Note (Hidden from customer)</label>
+            <textarea id="drawerAdminNote" class="textarea-sm" maxlength="500" placeholder="Add internal note for admins only..."></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="drawerCustomerMsg">Message to Customer (Optional, sent in email &amp; My Tickets)</label>
+            <textarea id="drawerCustomerMsg" class="textarea-sm" maxlength="500" placeholder="Optional note included in customer status update..."></textarea>
+          </div>
+
+          <div class="drawer-actions-grid">
+            <button class="btn btn-primary btn-xs" id="drawerActionAccept" type="button">Accept (In Progress)</button>
+            <button class="btn btn-warning btn-xs" id="drawerActionEscalate" type="button">Escalate</button>
+            <button class="btn btn-success btn-xs" id="drawerActionResolve" type="button">Resolve</button>
+            <button class="btn btn-danger-outline btn-xs" id="drawerActionCancel" type="button">Cancel Ticket</button>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="stat-label">Status Timeline</div>
+          <div id="drawerTimeline" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== SENT EMAILS MODAL ==================== -->
+  <div class="modal-backdrop" id="emailsModal" role="dialog" aria-modal="true" aria-labelledby="emailsModalTitle" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="emailsModalTitle" style="margin:0;">Sent Email Receipts</h2>
+          <p class="muted" style="font-size:0.84rem;">Local mailbox receipts from <span class="mono">noreply@solvex.local</span></p>
+        </div>
+        <button class="btn btn-soft btn-xs" id="closeEmailsBtn" type="button">Close</button>
+      </div>
+      <div id="emailsList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== RATE LATER MODAL ==================== -->
+  <div class="modal-backdrop" id="rateModal" role="dialog" aria-modal="true" aria-labelledby="rateModalTitle" aria-hidden="true">
+    <div class="modal-card modal-sm glass-card">
+      <div class="modal-header">
+        <h2 id="rateModalTitle" style="margin:0;">Rate this service</h2>
+        <button class="btn btn-soft btn-xs" id="closeRateModalBtn" type="button">Close</button>
+      </div>
+      <p class="muted" style="font-size:0.86rem;">How was your experience with this complaint on SolveX?</p>
+
+      <div class="star-group" id="modalRatingStarsGroup" role="radiogroup" aria-label="Service rating from 1 to 5 stars">
+        <button class="star-btn" type="button" role="radio" aria-checked="false" aria-label="1 star" data-star="1" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.97-4.85 4.72 1.15 6.68L12 17.5l-5.95 3.15 1.15-6.68-4.85-4.72 6.7-.97L12 2.2z"/></svg>
+        </button>
+        <button class="star-btn" type="button" role="radio" aria-checked="false" aria-label="2 stars" data-star="2" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.97-4.85 4.72 1.15 6.68L12 17.5l-5.95 3.15 1.15-6.68-4.85-4.72 6.7-.97L12 2.2z"/></svg>
+        </button>
+        <button class="star-btn" type="button" role="radio" aria-checked="false" aria-label="3 stars" data-star="3" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.97-4.85 4.72 1.15 6.68L12 17.5l-5.95 3.15 1.15-6.68-4.85-4.72 6.7-.97L12 2.2z"/></svg>
+        </button>
+        <button class="star-btn" type="button" role="radio" aria-checked="false" aria-label="4 stars" data-star="4" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.97-4.85 4.72 1.15 6.68L12 17.5l-5.95 3.15 1.15-6.68-4.85-4.72 6.7-.97L12 2.2z"/></svg>
+        </button>
+        <button class="star-btn" type="button" role="radio" aria-checked="false" aria-label="5 stars" data-star="5" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.95 6.08 6.7.97-4.85 4.72 1.15 6.68L12 17.5l-5.95 3.15 1.15-6.68-4.85-4.72 6.7-.97L12 2.2z"/></svg>
+        </button>
+      </div>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label for="modalRatingComment">Comment (Optional)</label>
+          <span class="char-counter" id="modalRatingCommentCount">0 / 300</span>
+        </div>
+        <textarea id="modalRatingComment" class="textarea-sm" maxlength="300" placeholder="Optional feedback comment..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" id="modalSubmitRatingBtn" type="button">Submit Rating</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CANCEL CONFIRMATION MODAL ==================== -->
+  <div class="modal-backdrop" id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle" aria-hidden="true">
+    <div class="modal-card modal-sm glass-card">
+      <div class="modal-header">
+        <h2 id="cancelModalTitle" style="margin:0;">Cancel Ticket</h2>
+        <button class="btn btn-soft btn-xs" id="closeCancelModalBtn" type="button">Close</button>
+      </div>
+      <p class="muted" id="cancelModalDesc" style="font-size:0.88rem;margin-bottom:14px;"></p>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label for="cancelReasonInput">Cancellation Reason (Required, 3–300 chars)</label>
+          <span class="char-counter" id="cancelReasonCount">0 / 300</span>
+        </div>
+        <textarea id="cancelReasonInput" class="textarea-sm" maxlength="300" required placeholder="Explain why this ticket is being cancelled..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-danger-outline" id="confirmCancelBtn" type="button">Confirm Cancellation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite">
+    <span class="toast-msg" id="toastMsg"></span>
+    <span class="toast-progress" id="toastProgress" aria-hidden="true"></span>
+  </div>
+</body>
+</html>

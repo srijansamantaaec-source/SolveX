@@ -1,0 +1,43 @@
+|--- cat__Urgency_Immediate <= 0.50
+|   |--- cat__Severity_Low <= 0.50
+|   |   |--- cat__Urgency_High <= 0.50
+|   |   |   |--- cat__Severity_Medium <= 0.50
+|   |   |   |   |--- text__right <= 0.11
+|   |   |   |   |   |--- truncated branch of depth 8
+|   |   |   |   |--- text__right >  0.11
+|   |   |   |   |   |--- class: High
+|   |   |   |--- cat__Severity_Medium >  0.50
+|   |   |   |   |--- cat__Urgency_Medium <= 0.50
+|   |   |   |   |   |--- class: Low
+|   |   |   |   |--- cat__Urgency_Medium >  0.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |--- cat__Urgency_High >  0.50
+|   |   |   |--- cat__Severity_Medium <= 0.50
+|   |   |   |   |--- text__long <= 0.11
+|   |   |   |   |   |--- truncated branch of depth 6
+|   |   |   |   |--- text__long >  0.11
+|   |   |   |   |   |--- class: Medium
+|   |   |   |--- cat__Severity_Medium >  0.50
+|   |   |   |   |--- class: Medium
+|   |--- cat__Severity_Low >  0.50
+|   |   |--- cat__Urgency_High <= 0.50
+|   |   |   |--- text__fails <= 0.12
+|   |   |   |   |--- class: Low
+|   |   |   |--- text__fails >  0.12
+|   |   |   |   |--- class: Medium
+|   |   |--- cat__Urgency_High >  0.50
+|   |   |   |--- class: Medium
+|--- cat__Urgency_Immediate >  0.50
+|   |--- cat__Severity_Low <= 0.50
+|   |   |--- cat__Severity_Medium <= 0.50
+|   |   |   |--- class: High
+|   |   |--- cat__Severity_Medium >  0.50
+|   |   |   |--- cat__Customer_Tier_Free <= 0.50
+|   |   |   |   |--- cat__Customer_Tier_Standard <= 0.50
+|   |   |   |   |   |--- class: High
+|   |   |   |   |--- cat__Customer_Tier_Standard >  0.50
+|   |   |   |   |   |--- class: Medium
+|   |   |   |--- cat__Customer_Tier_Free >  0.50
+|   |   |   |   |--- class: Medium
+|   |--- cat__Severity_Low >  0.50
+|   |   |--- class: Medium
